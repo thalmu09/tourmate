@@ -26,22 +26,47 @@ Features such as meeting points and emergency SOS alerts may be considered after
 
 ## Project Structure
 
-The initial Android application scaffold is in the `app/` directory.
+The initial Android application is in the `app/` directory.
 
-- `app/src/main/java/com/thalmu/tourmate/MainActivity.kt` — initial Jetpack Compose welcome screen
+- `app/src/main/java/com/thalmu/tourmate/MainActivity.kt` — Compose screens and local beta demo flows
 - `app/build.gradle.kts` — Android app module configuration
 - `gradle/libs.versions.toml` — dependency versions
 - `settings.gradle.kts` — Gradle project settings
+- `.github/workflows/android-beta.yml` — automated Android APK build
 
-## Getting Started
+## Beta 0.1.0
 
-1. Install Android Studio and its Android SDK.
-2. Open this repository as an existing project in Android Studio.
-3. Allow Gradle to sync and download the required dependencies.
-4. Connect an Android phone with USB debugging enabled, or configure an emulator.
-5. Run the `app` configuration.
+The current beta is a **single-device local preview**, not yet a complete multi-device travel service.
 
-The project scaffold has not yet been built or tested on a device. The Gradle wrapper files will be added/verified as part of the local Android Studio setup.
+Included:
+- Welcome and local profile flow
+- Local dashboard
+- Create a trip group and generate a demo invite code
+- Trip details and local member preview
+- Optional foreground location permission
+- Read the device's last known location on request
+- Stop the local sharing preview and leave a trip
+
+Not connected yet:
+- Firebase Authentication or Cloud Firestore
+- Cross-device group creation and joining
+- Remote member presence or location updates
+- Google Maps live group map
+- Continuous or background location tracking
+
+Location stays on the phone in this preview. Do not use this beta to coordinate a real trip or rely on another person's location.
+
+See [Beta testing guide](docs/beta-testing.md) for installation steps, test cases, and known limitations.
+
+## Build the APK
+
+A GitHub Actions workflow builds the debug APK on pushes to `main`, pull requests, and beta tags.
+
+- Open the repository's **Actions** tab and select **Android beta build**.
+- Download the `tourmate-beta-debug` artifact from a successful run.
+- To create a GitHub prerelease, push a tag matching `v*-beta*` (for example, `v0.1.0-beta1`). The workflow attaches the APK to the prerelease.
+
+The APK must pass the CI build before it is considered ready to install. Device testing is still required.
 
 ## Project Documentation
 
@@ -54,11 +79,12 @@ The project scaffold has not yet been built or tested on a device. The Gradle wr
 - [Security and privacy](docs/security-and-privacy.md)
 - [Development setup](docs/development-setup.md)
 - [Testing plan](docs/testing-plan.md)
+- [Beta testing guide](docs/beta-testing.md)
 - [Contributing guide](CONTRIBUTING.md)
 
 ## Project Status
 
-**Android scaffold started.** The repository now contains the initial Gradle project configuration, Android manifest, and a Jetpack Compose welcome screen. Build verification and device testing are still pending.
+**Beta 0.1.0 implementation in progress.** The local Android demo flows and automated APK build workflow are committed. The first CI build and physical-device test are pending. Firebase and Google Maps integrations remain future work.
 
 ## Developer
 
