@@ -21,8 +21,27 @@ Features such as meeting points and emergency SOS alerts may be considered after
 - Kotlin
 - Android Studio
 - Jetpack Compose
-- Firebase
-- Google Maps SDK
+- Firebase (planned)
+- Google Maps SDK (planned)
+
+## Project Structure
+
+The initial Android application scaffold is in the `app/` directory.
+
+- `app/src/main/java/com/thalmu/tourmate/MainActivity.kt` — initial Jetpack Compose welcome screen
+- `app/build.gradle.kts` — Android app module configuration
+- `gradle/libs.versions.toml` — dependency versions
+- `settings.gradle.kts` — Gradle project settings
+
+## Getting Started
+
+1. Install Android Studio and its Android SDK.
+2. Open this repository as an existing project in Android Studio.
+3. Allow Gradle to sync and download the required dependencies.
+4. Connect an Android phone with USB debugging enabled, or configure an emulator.
+5. Run the `app` configuration.
+
+The project scaffold has not yet been built or tested on a device. The Gradle wrapper files will be added/verified as part of the local Android Studio setup.
 
 ## Project Documentation
 
@@ -39,7 +58,7 @@ Features such as meeting points and emergency SOS alerts may be considered after
 
 ## Project Status
 
-**Early planning / documentation stage.** The repository currently contains project documentation and initial repository metadata. The Android application scaffold and integrations still need to be implemented and tested.
+**Android scaffold started.** The repository now contains the initial Gradle project configuration, Android manifest, and a Jetpack Compose welcome screen. Build verification and device testing are still pending.
 
 ## Developer
 
