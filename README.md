@@ -21,24 +21,35 @@ Features such as meeting points and emergency SOS alerts may be considered after
 - Kotlin
 - Android Studio
 - Jetpack Compose
-- Firebase (planned)
+- Firebase Authentication
+- Cloud Firestore
 - Google Maps SDK (planned)
 
 ## Project Structure
 
-The initial Android application is in the `app/` directory.
+The Android application is in the `app/` directory.
 
 - `app/src/main/java/com/thalmu/tourmate/MainActivity.kt` — Compose screens and local beta demo flows
+- `app/src/main/java/com/thalmu/tourmate/data/AuthRepository.kt` — Firebase authentication and user-profile data operations
 - `app/build.gradle.kts` — Android app module configuration
 - `gradle/libs.versions.toml` — dependency versions
 - `settings.gradle.kts` — Gradle project settings
 - `.github/workflows/android-beta.yml` — automated Android APK build
+- `firestore.rules` — initial private-profile access rules
+
+## Firebase foundation
+
+The Firebase data layer supports email/password registration and sign-in, reads the current authentication session, stores a private profile at `users/{uid}`, and signs the user out.
+
+To build locally, add your Firebase Android configuration at `app/google-services.json`. It is intentionally ignored by Git. See [Development setup](docs/development-setup.md) and [Firebase structure](docs/firebase-structure.md).
+
+The Firestore rules currently cover user profiles only. Group, membership, and location access must not be assumed to work until their rules and backend operations are implemented and tested.
 
 ## Beta 0.1.0
 
-The current beta is a **single-device local preview**, not yet a complete multi-device travel service.
+The current UI includes a single-device local preview for group flows. It is not yet a complete multi-device travel service.
 
-Included:
+Included in the local preview:
 - Welcome and local profile flow
 - Local dashboard
 - Create a trip group and generate a demo invite code
@@ -47,14 +58,14 @@ Included:
 - Read the device's last known location on request
 - Stop the local sharing preview and leave a trip
 
-Not connected yet:
-- Firebase Authentication or Cloud Firestore
+Not yet available:
 - Cross-device group creation and joining
 - Remote member presence or location updates
 - Google Maps live group map
 - Continuous or background location tracking
+- Production-ready group membership and location security rules
 
-Location stays on the phone in this preview. Do not use this beta to coordinate a real trip or rely on another person's location.
+Location sharing must remain explicit and reversible. Do not use the local preview to coordinate a real trip or rely on another person's location.
 
 See [Beta testing guide](docs/beta-testing.md) for installation steps, test cases, and known limitations.
 
@@ -66,7 +77,7 @@ A GitHub Actions workflow builds the debug APK on pushes to `main`, pull request
 - Download the `tourmate-beta-debug` artifact from a successful run.
 - To create a GitHub prerelease, push a tag matching `v*-beta*` (for example, `v0.1.0-beta1`). The workflow attaches the APK to the prerelease.
 
-The APK must pass the CI build before it is considered ready to install. Device testing is still required.
+A successful CI build does not replace physical-device testing.
 
 ## Project Documentation
 
@@ -81,10 +92,6 @@ The APK must pass the CI build before it is considered ready to install. Device 
 - [Testing plan](docs/testing-plan.md)
 - [Beta testing guide](docs/beta-testing.md)
 - [Contributing guide](CONTRIBUTING.md)
-
-## Project Status
-
-**Beta 0.1.0 implementation in progress.** The local Android demo flows and automated APK build workflow are committed. The first CI build and physical-device test are pending. Firebase and Google Maps integrations remain future work.
 
 ## Developer
 
