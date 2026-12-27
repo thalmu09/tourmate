@@ -1,16 +1,5 @@
-# Compiled class file
+# Compiled files
 *.class
-
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
 *.nar
@@ -19,9 +8,31 @@
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# Logs and JVM crash reports
+*.log
 hs_err_pid*
 replay_pid*
 
-# Kotlin Gradle plugin data, see https://kotlinlang.org/docs/whatsnew20.html#new-directory-for-kotlin-data-in-gradle-projects
+# Gradle and Kotlin
+.gradle/
 .kotlin/
+build/
+app/build/
+
+# Android Studio
+.idea/
+*.iml
+
+# Local Android SDK configuration
+local.properties
+
+# Firebase client configuration (keep local to each developer)
+app/google-services.json
+
+# Signing material and local secrets
+*.jks
+*.keystore
+secrets.properties
+
+# Temporary mobile tooling
+.mtj.tmp/
