@@ -2,36 +2,48 @@
 
 ## Required tools
 
-- A supported JDK version for the selected Android Gradle Plugin.
-- Android Studio with Android SDK and platform tools.
-- Kotlin and Gradle versions selected through the Android project configuration.
-- An Android emulator or a physical Android device.
-- A Firebase project for authentication and database integration.
-- A Google Maps API key restricted to the Android application.
+- JDK 17.
+- Android Studio with Android SDK Platform 36 and platform tools.
+- The Gradle wrapper included in the repository.
+- An Android emulator or physical Android device.
+- A Firebase project with Email/Password Authentication and Cloud Firestore enabled.
 
-Install Android Studio and SDK components using the official Android developer documentation. Do not assume that a system-wide Gradle installation is required; prefer the Gradle wrapper generated with the project.
-
-## First project setup
+## Clone and open
 
 1. Clone the repository.
-2. Open the Android project root in Android Studio.
-3. Allow Gradle sync to complete.
+2. Open the project root in Android Studio.
+3. Allow Gradle sync to finish.
 4. Install the SDK platform and build tools requested by the project.
-5. Configure Firebase using the project's documented local setup.
-6. Add restricted map configuration without committing private credentials.
-7. Run the app on an emulator or connected device.
+5. Build and run the app on an emulator or connected device.
 
-## Configuration safety
+## Firebase configuration
 
-- Keep local-only configuration out of Git.
-- Never commit service-account JSON, signing credentials, or private keys.
-- Do not paste production secrets into issues, screenshots, or logs.
-- Document required configuration keys using placeholder names only.
+1. Open the Firebase console and select the TourMate project.
+2. Register an Android app using application ID `com.thalmu.tourmate`.
+3. Download the Android `google-services.json` configuration file.
+4. Place it at `app/google-services.json`.
+5. Confirm Email/Password is enabled under Authentication sign-in providers.
+6. Create a Cloud Firestore database.
+7. Review `firestore.rules` and deploy the rules before testing profile writes.
 
-## Current repository status
+The configuration file is intentionally excluded by `.gitignore`. Do not commit it, service-account keys, private signing keys, or production secrets.
 
-The repository currently contains project documentation and the initial repository metadata. The Android application scaffold, Gradle wrapper, Firebase integration, and map screen still need to be created and verified.
+## Build from the terminal
+
+Use the project wrapper and JDK 17:
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$PATH"
+./gradlew :app:assembleDebug
+```
+
+The debug APK is written to:
+
+```
+app/build/outputs/apk/debug/app-debug.apk
+```
 
 ## Before opening a pull request
 
-Run the available build and tests, inspect the diff, remove local secrets, and update documentation when setup steps or architecture decisions change.
+Run the build, test on a device, inspect the diff, and check that no local configuration or credentials are staged. Update this document when the required setup changes.
