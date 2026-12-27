@@ -2,6 +2,8 @@
 activityCompose = "1.11.0"
 composeBom = "2025.10.00"
 coreKtx = "1.17.0"
+firebaseBom = "35.3.0"
+googleServices = "4.6.0"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -13,8 +15,12 @@ androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-auth = { module = "com.google.firebase:firebase-auth" }
+firebase-firestore = { module = "com.google.firebase:firebase-firestore" }
 
 [plugins]
 android-application = { id = "com.android.application", version = "8.13.2" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version = "2.2.21" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version = "2.2.21" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
